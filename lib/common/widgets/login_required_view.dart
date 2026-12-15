@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../theme/app_colors.dart';
 import 'login_modal.dart';
+import 'policy_links.dart';
 
 /// 로그인하지 않은 사용자가 로그인 필요한 탭에 들어왔을 때 보여주는 화면
 class LoginRequiredView extends StatelessWidget {
@@ -79,6 +80,8 @@ class LoginRequiredView extends StatelessWidget {
                   '카카오 · 구글 계정으로 간편하게 시작',
                   style: TextStyle(fontSize: 13, color: AppColors.textSub2),
                 ),
+                const SizedBox(height: 28),
+                const PolicyLinks(),
               ],
             ),
           ),
