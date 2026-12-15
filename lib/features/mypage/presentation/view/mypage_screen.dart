@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../common/theme/app_colors.dart';
-import '../../../../common/widgets/login_modal.dart';
+import '../../../../common/widgets/login_required_view.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../../community/data/models/comment_model.dart';
 import '../../../community/data/models/post_model.dart';
@@ -146,66 +145,9 @@ class _MypageScreenState extends State<MypageScreen> {
     final isAuthenticated = context.watch<AuthProvider>().isAuthenticated;
 
     if (!isAuthenticated) {
-      return Scaffold(
-        backgroundColor: AppColors.background,
-        body: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(Icons.lock_outline, size: 100, color: Colors.grey.shade400),
-              const SizedBox(height: 20),
-              Text('로그인이 필요해요',
-                  style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.grey.shade600)),
-              const SizedBox(height: 24),
-              ElevatedButton(
-                onPressed: () => showLoginModal(context),
-                style: ButtonStyle(
-                  backgroundColor: WidgetStateProperty.all(Colors.white),
-                  foregroundColor: WidgetStateProperty.all(AppColors.primary),
-                  overlayColor: WidgetStateProperty.resolveWith<Color?>((states) {
-                    if (states.contains(WidgetState.hovered)) {
-                      return AppColors.primary.withValues(alpha: 0.08);
-                    }
-                    if (states.contains(WidgetState.pressed)) {
-                      return AppColors.primary.withValues(alpha: 0.15);
-                    }
-                    return Colors.transparent;
-                  }),
-                  shape: WidgetStateProperty.all(RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    side: const BorderSide(color: AppColors.primary, width: 2),
-                  )),
-                  padding: WidgetStateProperty.all(
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                  ),
-                  elevation: WidgetStateProperty.all(0),
-                  shadowColor: WidgetStateProperty.all(Colors.transparent),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    SvgPicture.asset(
-                      'assets/images/psik_text_logo.svg',
-                      height: 36,
-                    ),
-                    const SizedBox(width: 10),
-                    const Text(
-                      '로그인',
-                      style: TextStyle(
-                        color: AppColors.primary,
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
+      return const LoginRequiredView(
+        title: '나만의 피부 프로필을\n만들어보세요',
+        description: '피부 고민, 보유 제품, 작성한 글을\n한곳에서 관리할 수 있어요',
       );
     }
 
