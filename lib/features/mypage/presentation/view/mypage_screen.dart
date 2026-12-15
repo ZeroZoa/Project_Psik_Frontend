@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../../../../common/theme/app_colors.dart';
 import '../../../../common/widgets/login_required_view.dart';
+import '../../../../common/widgets/policy_links.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../../community/data/models/comment_model.dart';
 import '../../../community/data/models/post_model.dart';
@@ -290,7 +291,7 @@ class _MypageScreenState extends State<MypageScreen> {
 
               // ── 회원 탈퇴 ──
               Padding(
-                padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
+                padding: const EdgeInsets.fromLTRB(24, 0, 24, 0),
                 child: Center(
                   child: TextButton(
                     onPressed: _showWithdrawDialog,
@@ -305,6 +306,12 @@ class _MypageScreenState extends State<MypageScreen> {
                     ),
                   ),
                 ),
+              ),
+
+              // ── 이용약관 · 개인정보처리방침 ──
+              const Padding(
+                padding: EdgeInsets.fromLTRB(24, 4, 24, 32),
+                child: PolicyLinks(),
               ),
             ],
           ),
